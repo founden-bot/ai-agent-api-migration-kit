@@ -1,0 +1,4 @@
+# Add to ~/.codex/config.toml to connect Suprsonic's 29 hosted MCP tools
+[mcp_servers.suprsonic]
+url = "https://suprsonic.ai/v1/mcp"
+bearer_token_env_var = "SUPRSONIC_API_KEY"
