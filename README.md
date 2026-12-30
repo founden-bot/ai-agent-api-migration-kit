@@ -1,6 +1,6 @@
 # AI Agent API Migration Kit (Q1 2027)
 
-Consolidate paid search, scraping, email verification, tech stack, and B2B enrichment APIs (SerpAPI, Tavily, Firecrawl, ZeroBounce, Hunter, People Data Labs, BuiltWith) onto **one API key** and **one prepaid balance** using [Suprsonic](https://suprsonic.ai/switch) across **Claude Code, Cursor, Windsurf, Codex, Gemini CLI, n8n (`0.3.4`), Python (`suprsonic==0.3.27`), and TypeScript**.
+Consolidate paid search, scraping, email verification, tech stack, and B2B enrichment APIs (SerpAPI, Tavily, Firecrawl, ZeroBounce, Hunter, People Data Labs, BuiltWith) onto **one API key** and **one prepaid balance** using [Suprsonic](https://suprsonic.ai/switch) across **Claude Code, Cursor, Windsurf, Codex, Gemini CLI, n8n (`0.3.4`), Python (`suprsonic==0.3.27`), and TypeScript (`suprsonic@0.3.18`)**.
 
 - **Zero provider auth juggling:** one `omk_...` key covers 29 APIs and 9 vendor-compatible drop-in endpoints.
 - **Zero-cost failed calls:** every failed or empty request costs `$0` (0 credits).
@@ -47,12 +47,33 @@ doc = firecrawl.scrape_url("https://stripe.com/pricing", params={"formats": ["ma
 
 See runnable script: [`python/migrate_serpapi_tavily_firecrawl.py`](python/migrate_serpapi_tavily_firecrawl.py).
 
-## 2. TypeScript / Node.js 20+ Drop-In Migration
+## 2. TypeScript / Node.js 20+ Drop-In Migration (`suprsonic>=0.3.18`)
 
-Swap one base URL and pass your `SUPRSONIC_API_KEY`:
+Install the TypeScript SDK (`npm install suprsonic`) for drop-in `GoogleSearch`, `TavilyClient`, and `FirecrawlApp` classes with automatic HTTP 402 top-up links, or swap one base URL:
 
 ```bash
+npm install "suprsonic>=0.3.18"
 npx suprsonic login
+```
+
+```ts
+import { GoogleSearch, TavilyClient, FirecrawlApp } from "suprsonic";
+
+// 1. SerpAPI drop-in
+const serp = await new GoogleSearch({ engine: "google", q: "best vector database 2027" }).getJson();
+
+// 2. Tavily drop-in
+const tavily = new TavilyClient();
+const results = await tavily.search("enterprise mcp adoption 2027", { max_results: 5 });
+
+// 3. Firecrawl drop-in
+const firecrawl = new FirecrawlApp();
+const doc = await firecrawl.scrapeUrl("https://stripe.com/pricing", { formats: ["markdown"] });
+```
+
+Or run the zero-dependency fetch script directly:
+
+```bash
 node typescript/migrate_dropins.mjs
 ```
 
