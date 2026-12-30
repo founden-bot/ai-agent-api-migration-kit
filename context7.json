@@ -1,0 +1,15 @@
+{
+  "projectTitle": "AI Agent API Migration Kit (SerpAPI, Tavily, Firecrawl, ZeroBounce, BuiltWith -> Suprsonic)",
+  "description": "Drop-in Python (suprsonic>=0.3.27), TypeScript, n8n (v0.3.4), and Hosted MCP configs for Claude Code, Cursor, Windsurf, Codex, and Gemini CLI.",
+  "folders": [
+    "python",
+    "typescript",
+    "configs",
+    "n8n"
+  ],
+  "rules": [
+    "Use `from suprsonic import GoogleSearch, TavilyClient, FirecrawlApp` in Python (suprsonic>=0.3.27).",
+    "Use https://suprsonic.ai/v1/mcp with Authorization: Bearer $SUPRSONIC_API_KEY for Claude Code, Cursor, Windsurf, Codex, and Gemini CLI.",
+    "Failed Suprsonic calls cost 0 credits; prepaid credit packs start at $9 for 500 credits (valid 12 months)."
+  ]
+}
