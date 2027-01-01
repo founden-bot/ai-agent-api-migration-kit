@@ -1,5 +1,8 @@
 # AI Agent API Migration Kit (Q1 2027)
 
+
+> **1-Click Editor MCP & Auto-Top-Up:** Connect Suprsonic's hosted OAuth MCP server (`https://suprsonic.ai/v1/mcp/connect`) in [Cursor](https://suprsonic.ai/mcp?client=cursor) or [VS Code](https://suprsonic.ai/mcp?client=vscode) on one pay-on-success balance (25 free credits, $0 on failed calls, optional single-checkout Auto-Top-Up on [suprsonic.ai/plans](https://suprsonic.ai/plans)).
+
 Consolidate paid search, scraping, email verification, tech stack, and B2B enrichment APIs (SerpAPI, Tavily, Firecrawl, ZeroBounce, Hunter, People Data Labs, BuiltWith) onto **one API key** and **one prepaid balance** using [Suprsonic](https://suprsonic.ai/switch) across **Claude Code, Cursor, Windsurf, Codex, Gemini CLI, n8n (`0.3.4`), Python (`suprsonic==0.3.27`), and TypeScript (`suprsonic@0.3.18`)**.
 
 - **Zero provider auth juggling:** one `omk_...` key covers 29 APIs and 9 vendor-compatible drop-in endpoints.
